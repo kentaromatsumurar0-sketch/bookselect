@@ -165,6 +165,10 @@ function makeCover(book) {
     badge.textContent = "✓ 選択中";
     wrap.appendChild(badge);
   }
+    wrap.style.cursor = "pointer";
+  wrap.addEventListener("click", function () {
+    openDetail(book.id);
+  });
   return wrap;
 }
 
@@ -185,6 +189,21 @@ function makeCard(book) {
   author.className = "card-author";
   author.textContent = book.author || "";
   card.appendChild(author);
+    if (book.summary) {
+    const summary = document.createElement("p");
+    summary.className = "book-summary";
+    summary.textContent = book.summary;
+    card.appendChild(summary);
+  }
+
+  const detailBtn = document.createElement("button");
+  detailBtn.type = "button";
+  detailBtn.className = "detail-btn";
+  detailBtn.textContent = "内容を見る";
+  detailBtn.addEventListener("click", function () {
+    openDetail(book.id);
+  });
+  card.appendChild(detailBtn);
 
   const tags = document.createElement("div");
   tags.className = "tags";
@@ -362,5 +381,76 @@ function init() {
       els.resultCount.textContent = "";
     });
 }
+/* ---------- 詳細モーダル ---------- */
+const detailEls = {
+  modal: document.getElementById("detail-modal"),
+  cover: document.getElementById("detail-cover"),
+  title: document.getElementById("detail-title"),
+  author: document.getElementById("detail-author"),
+  summary: document.getElementById("detail-summary"),
+  forLabel: document.getElementById("detail-for-label"),
+  forWho: document.getElementById("detail-for"),
+  select: document.getElementById("detail-select"),
+  close: document.getElementById("detail-close")
+};
 
+let detailBookId = null;
+
+function updateDetailSelectButton() {
+  const isSelected = state.selected.indexOf(detailBookId) !== -1;
+  detailEls.select.textContent = isSelected ? "選択を外す" : "この本を選ぶ";
+}
+
+function openDetail(id) {
+  const book = findBook(id);
+  if (!book) {
+    return;
+  }
+  detailBookId = id;
+
+  if (book.cover_url) {
+    detailEls.cover.src = book.cover_url;
+    detailEls.cover.alt = book.title + "の表紙";
+    detailEls.cover.hidden = false;
+    detailEls.cover.onerror = function () {
+      detailEls.cover.hidden = true;
+    };
+  } else {
+    detailEls.cover.hidden = true;
+  }
+
+  detailEls.title.textContent = book.title;
+  detailEls.author.textContent = book.author || "";
+  detailEls.summary.textContent = book.summary || book.intro || "";
+  detailEls.forWho.textContent = book.for_who || "";
+  detailEls.forLabel.hidden = !book.for_who;
+  detailEls.forWho.hidden = !book.for_who;
+
+  updateDetailSelectButton();
+  detailEls.modal.hidden = false;
+}
+
+function closeDetail() {
+  detailEls.modal.hidden = true;
+  detailBookId = null;
+}
+
+detailEls.close.addEventListener("click", closeDetail);
+
+detailEls.modal.addEventListener("click", function (e) {
+  if (e.target === detailEls.modal) {
+    closeDetail();
+  }
+});
+
+detailEls.select.addEventListener("click", function () {
+  const before = state.selected.length;
+  const wasSelected = state.selected.indexOf(detailBookId) !== -1;
+  toggleSelect(detailBookId);
+  const changed = state.selected.length !== before || wasSelected !== (state.selected.indexOf(detailBookId) !== -1);
+  if (changed) {
+    closeDetail();
+  }
+  // 上限で選べなかったときはモーダルを開いたままにして、トーストを見せる
+});
 init();
