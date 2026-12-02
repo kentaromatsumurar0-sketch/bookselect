@@ -54,6 +54,18 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="detail-modal" class="detail-modal" hidden>
+    <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <img id="detail-cover" class="detail-cover" alt="">
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-author" class="detail-author"></p>
+      <p id="detail-summary" class="detail-summary"></p>
+      <p id="detail-for-label" class="detail-for-label">こんな人におすすめ</p>
+      <p id="detail-for" class="detail-for"></p>
+      <button id="detail-select" class="btn btn-primary btn-wide" type="button">この本を選ぶ</button>
+      <button id="detail-close" class="btn btn-ghost btn-wide detail-close" type="button">閉じる</button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
