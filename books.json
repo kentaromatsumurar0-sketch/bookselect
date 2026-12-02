@@ -1,0 +1,38 @@
+[
+  {
+    "id": "b001",
+    "title": "嫌われる勇気",
+    "author": "岸見一郎・古賀史健",
+    "publisher": "ダイヤモンド社",
+    "isbn": "9784478025819",
+    "field": "自己啓発",
+    "worries": ["人間関係・伝え方", "考え方・マインド"],
+    "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5819/9784478025819.jpg?_ex=200x200",
+    "intro": "紹介サイトで重複して推される自己啓発の定番。サンプルデータ（表紙URLは実測で表示確認済み）",
+    "source_count": 10
+  },
+  {
+    "id": "b002",
+    "title": "人を動かす",
+    "author": "デール・カーネギー",
+    "publisher": "創元社",
+    "isbn": "9784422100524",
+    "field": "自己啓発",
+    "worries": ["人間関係・伝え方", "営業・商談"],
+    "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0524/9784422100524.jpg?_ex=200x200",
+    "intro": "自己啓発・セールス両方で推される古典。サンプルデータ（表紙URLは実測で表示確認済み）",
+    "source_count": 8
+  },
+  {
+    "id": "b003",
+    "title": "7つの習慣",
+    "author": "スティーブン・R・コヴィー",
+    "publisher": "キングベアー出版",
+    "isbn": "9784863940246",
+    "field": "自己啓発",
+    "worries": ["習慣・継続", "考え方・マインド"],
+    "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0246/9784863940246.jpg?_ex=200x200",
+    "intro": "習慣カテゴリーの定番。サンプルデータ（表紙URLは実測で表示確認済み）",
+    "source_count": 8
+  }
+]

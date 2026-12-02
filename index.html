@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>読みたい本セレクター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">読みたい本セレクター</h1>
+    <p class="lead">気になる本を最大2冊まで選んでください。送る用の文面が自動でできます。</p>
+  </header>
+
+  <main class="main">
+    <section class="filters" aria-label="絞り込み">
+      <label class="search-label" for="search">タイトル・著者で探す</label>
+      <input id="search" class="search" type="search" placeholder="例：嫌われる勇気" autocomplete="off">
+
+      <div class="filter-group">
+        <p class="filter-title">悩みで絞り込む（複数選択OK）</p>
+        <div id="worry-chips" class="chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-title">分野で絞り込む</p>
+        <div id="field-chips" class="chips"></div>
+      </div>
+    </section>
+
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>条件に合う本がありません</p>
+    <p id="error" class="empty" hidden>本のデータを読み込めませんでした。時間をおいて開き直してください。</p>
+  </main>
+
+  <section id="output-panel" class="output-panel" hidden aria-label="送る文面">
+    <div class="output-inner">
+      <div class="output-head">
+        <h2 class="output-title">LINEに送る文面</h2>
+        <button id="close-output" class="btn btn-ghost" type="button">閉じる</button>
+      </div>
+      <textarea id="output-text" class="output-text" readonly rows="9"></textarea>
+      <button id="copy-btn" class="btn btn-primary btn-wide" type="button">文面をコピーする</button>
+    </div>
+  </section>
+
+  <div id="select-bar" class="select-bar">
+    <div class="select-info">
+      <p class="select-count">選択中 <span id="count">0</span> / <span id="max">2</span>冊</p>
+      <p id="select-titles" class="select-titles">まだ選んでいません</p>
+    </div>
+    <button id="make-btn" class="btn btn-primary" type="button" disabled>文面を作る</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
